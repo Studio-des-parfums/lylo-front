@@ -74,11 +74,12 @@ export default function ConfigPanel() {
 
   const isFormComplete =
     colorsValid &&
-    (isQuiz ? depth !== "" : persona !== "" && depth !== "" && mode !== "");
+    (isQuiz ? depth !== "" : persona !== "" && (depth !== "" || mode === "free") && mode !== "");
 
   const handleContinue = () => {
     localStorage.setItem("persona", persona);
-    localStorage.setItem("depth", depth);
+    // Mode Libre : pas de questionnaire, la profondeur est sans objet.
+    localStorage.setItem("depth", depth || "1");
     localStorage.setItem("mode", mode);
     localStorage.setItem("input_mode", inputMode);
     localStorage.setItem("avatar", String(avatar));
@@ -136,8 +137,11 @@ export default function ConfigPanel() {
           <div className="space-y-3 sm:space-y-4 [@media(max-height:620px)]:space-y-1.5">
             <LanguagePicker />
             <PersonaSelector value={persona} onChange={setPersona} />
-            <DepthSelector value={depth} onChange={setDepth} />
             <ModeSelector value={mode} onChange={setMode} />
+            {/* Nombre de questions : seulement pour les modes avec questionnaire */}
+            {(mode === "guided" || mode === "discovery") && (
+              <DepthSelector value={depth} onChange={setDepth} />
+            )}
           </div>
 
           {/* Right */}

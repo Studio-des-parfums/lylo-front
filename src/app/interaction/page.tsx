@@ -8,6 +8,7 @@ import Navbar from "@/components/layout/Navbar";
 import AvatarSection from "@/components/interaction/AvatarSection";
 import StepProgress from "@/components/interaction/StepProgress";
 import ChoiceGrid from "@/components/interaction/ChoiceGrid";
+import FreeChatPanel from "@/components/interaction/FreeChatPanel";
 import AnswerConfirmation from "@/components/interaction/AnswerConfirmation";
 import IntensitySelector from "@/components/interaction/IntensitySelector";
 import PerfumeNameForm from "@/components/interaction/PerfumeNameForm";
@@ -37,6 +38,8 @@ export default function InteractionPage() {
   const persona = typeof window !== "undefined" ? localStorage.getItem("persona") : null;
   const avatarUrl = persona === "male" ? "/avatar-h.jpg" : "/avatar-f.jpg";
   const avatarEnabled = typeof window !== "undefined" ? localStorage.getItem("avatar") !== "false" : true;
+  // Mode Libre : discussion sans questionnaire (ni étapes, ni cartes de choix).
+  const isFreeMode = typeof window !== "undefined" && localStorage.getItem("mode") === "free";
 
   // En mode ester, "asking_intensity" est un signal transitoire avant la
   // recherche catalogue — l'agent ne pose pas la question frais/mix/puissant
@@ -59,10 +62,12 @@ export default function InteractionPage() {
             imageUrl={avatarUrl}
             avatarEnabled={avatarEnabled}
           />
-          <StepProgress currentStep={currentStep} totalSteps={totalSteps} />
-          <h3 className="text-2xl md:text-3xl font-extralight tracking-tight text-center max-w-2xl leading-tight">
-            {currentQuestion?.question || t("interaction.waiting")}
-          </h3>
+          {!isFreeMode && <StepProgress currentStep={currentStep} totalSteps={totalSteps} />}
+          {!isFreeMode && (
+            <h3 className="text-2xl md:text-3xl font-extralight tracking-tight text-center max-w-2xl leading-tight">
+              {currentQuestion?.question || t("interaction.waiting")}
+            </h3>
+          )}
         </div>
 
         {/* Récap confirmation top2 / bottom2 */}
@@ -77,6 +82,8 @@ export default function InteractionPage() {
           <IntensitySelector />
         ) : sessionState === "asking_perfume_name" ? (
           <PerfumeNameForm />
+        ) : isFreeMode ? (
+          <FreeChatPanel />
         ) : (
           <ChoiceGrid choices={currentQuestion?.choices || []} />
         )}

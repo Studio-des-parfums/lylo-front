@@ -52,6 +52,8 @@
     "modeGuidedDesc": "Die KI konzentriert sich auf Schlüsselfragen, um Ihre olfaktorischen Formeln schnell und effizient zu erstellen.",
     "modeDiscovery": "Entdeckung",
     "modeDiscoveryDesc": "Die KI möchte mehr über Sie erfahren – Ihren Geschmack, Ihre Persönlichkeit und Erinnerungen –, um einen Duft zu kreieren, der wirklich widerspiegelt, wer Sie sind.",
+    "modeFree": "Frei",
+    "modeFreeDesc": "Kein Fragebogen: ein freies Gespräch mit der KI, wie bei einer ersten Begegnung, damit sie Sie kennenlernt und Ihre Formeln erstellt.",
     "inputModeTitle": "Antwortmodus",
     "inputModeVoice": "Sprache",
     "inputModeVoiceDesc": "Antworten Sie laut",
@@ -93,6 +95,7 @@
     "fragranceCurator": "Duft-Kuratorin",
     "step": "Schritt",
     "waiting": "Ich warte auf Ihre Antwort...",
+    "freeChatTitle": "Lernen wir uns kennen",
     "agentSpeaking": "{name} spricht...",
     "agentThinking": "Denkt nach...",
     "agentListening": "Sie sind an der Reihe",
@@ -409,5 +412,23 @@
     "heart": "Herz",
     "base": "Basis",
     "hint": "Tippen Sie auf eine Note, um sie zu ersetzen"
+  },
+  "freeChat": {
+    "profileTitle": "Ihr Profil",
+    "notesTitle": "Was ich mir für Ihr Parfüm notiere",
+    "progressLabel": "Profil vervollständigt",
+    "notesEmpty": "Ich höre zu…",
+    "firstName": "Vorname",
+    "gender": "Geschlecht",
+    "age": "Alter",
+    "pregnant": "Schwanger / stillend",
+    "dislikes": "Zu vermeidende Düfte",
+    "allergies": "Allergien",
+    "none": "Keine",
+    "yes": "Ja",
+    "no": "Nein",
+    "feminine": "Frau",
+    "masculine": "Mann",
+    "years": "{age} Jahre"
   }
 }
