@@ -2,7 +2,7 @@
 
 export const dynamic = "force-dynamic";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
 import AvatarSection from "@/components/interaction/AvatarSection";
@@ -40,6 +40,15 @@ export default function InteractionPage() {
   const avatarEnabled = typeof window !== "undefined" ? localStorage.getItem("avatar") !== "false" : true;
   // Mode Libre : discussion sans questionnaire (ni étapes, ni cartes de choix).
   const isFreeMode = typeof window !== "undefined" && localStorage.getItem("mode") === "free";
+  // Mode Libre : une fois la discussion finie (intensité demandée), on ne réaffiche jamais les
+  // cartes de la discussion, même si un état intermédiaire passe (flash d'une demi-seconde).
+  const [chatEnded, setChatEnded] = useState(false);
+  const endStates = ["asking_intensity", "asking_perfume_name", "generating_formulas", "completed"];
+  const discussionOver = chatEnded || endStates.includes(sessionState);
+  useEffect(() => {
+    if (endStates.includes(sessionState)) setChatEnded(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sessionState]);
 
   // En mode ester, "asking_intensity" est un signal transitoire avant la
   // recherche catalogue — l'agent ne pose pas la question frais/mix/puissant
@@ -83,7 +92,7 @@ export default function InteractionPage() {
         ) : sessionState === "asking_perfume_name" ? (
           <PerfumeNameForm />
         ) : isFreeMode ? (
-          <FreeChatPanel />
+          discussionOver ? <GeneratingLoader /> : <FreeChatPanel />
         ) : (
           <ChoiceGrid choices={currentQuestion?.choices || []} />
         )}
