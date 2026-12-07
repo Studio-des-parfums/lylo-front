@@ -52,6 +52,8 @@
     "modeGuidedDesc": "يركز الذكاء الاصطناعي على الأسئلة الرئيسية لإنشاء تركيباتك الشمّية بسرعة وفعالية.",
     "modeDiscovery": "اكتشاف",
     "modeDiscoveryDesc": "يسعى الذكاء الاصطناعي إلى التعرف عليك أكثر — أذواقك وشخصيتك وذكرياتك — لصياغة عطر يعكس حقاً من أنت.",
+    "modeFree": "حر",
+    "modeFreeDesc": "بلا استبيان: محادثة حرة مع الذكاء الاصطناعي، كأنكما تلتقيان لأول مرة، ليتعرف عليك ويصنع تركيباتك.",
     "inputModeTitle": "وضع الإجابة",
     "inputModeVoice": "صوتي",
     "inputModeVoiceDesc": "أجب بصوت مسموع",
@@ -93,6 +95,7 @@
     "fragranceCurator": "منسّقة العطور",
     "step": "الخطوة",
     "waiting": "أنا في انتظار إجابتك...",
+    "freeChatTitle": "لنتعرف على بعضنا",
     "agentSpeaking": "{name} يتحدث...",
     "agentThinking": "يفكّر...",
     "agentListening": "دورك للتحدث",
@@ -409,5 +412,23 @@
     "heart": "القلب",
     "base": "القاعدة",
     "hint": "اضغط على نوتة لاستبدالها"
+  },
+  "freeChat": {
+    "profileTitle": "ملفك الشخصي",
+    "notesTitle": "ما أدونه لعطرك",
+    "progressLabel": "اكتمال الملف",
+    "notesEmpty": "أنا أستمع…",
+    "firstName": "الاسم",
+    "gender": "الجنس",
+    "age": "العمر",
+    "pregnant": "حمل / رضاعة",
+    "dislikes": "روائح يجب تجنبها",
+    "allergies": "الحساسية",
+    "none": "لا شيء",
+    "yes": "نعم",
+    "no": "لا",
+    "feminine": "امرأة",
+    "masculine": "رجل",
+    "years": "{age} سنة"
   }
 }

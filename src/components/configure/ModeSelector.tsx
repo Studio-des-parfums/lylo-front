@@ -16,6 +16,7 @@ export default function ModeSelector({ value, onChange }: ModeSelectorProps) {
   const modes = [
     { value: "guided", label: t("configure.modeGuided"), icon: "route", description: t("configure.modeGuidedDesc") },
     { value: "discovery", label: t("configure.modeDiscovery"), icon: "explore", description: t("configure.modeDiscoveryDesc") },
+    { value: "free", label: t("configure.modeFree"), icon: "chat", description: t("configure.modeFreeDesc"), beta: true },
   ];
 
   return (
@@ -47,7 +48,7 @@ export default function ModeSelector({ value, onChange }: ModeSelectorProps) {
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-3 gap-2.5">
         {modes.map((mode) => (
           <label key={mode.value} className="group relative cursor-pointer">
             <input
@@ -62,6 +63,11 @@ export default function ModeSelector({ value, onChange }: ModeSelectorProps) {
               <MaterialIcon name={mode.icon} className="text-base" />
               <span className="text-sm font-bold">{mode.label}</span>
             </div>
+            {"beta" in mode && mode.beta && (
+              <span className="pointer-events-none absolute -top-2 -right-1.5 rounded-full border border-white bg-primary px-1.5 py-px text-[9px] font-bold uppercase tracking-wider text-white shadow-sm">
+                Beta
+              </span>
+            )}
           </label>
         ))}
       </div>

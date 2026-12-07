@@ -136,6 +136,9 @@ interface SessionContextType {
   agentState: AgentState;
   profile: Record<string, string>;
   missingFields: string[];
+  /** Mode Libre : notes prises par l'IA pour la création, et avancement (0-100). */
+  freeNotes: string[];
+  freeProgress: number;
   answers: AnswerSaved[];
   formulas: Formula[];
   // Référence en base de la formule sélectionnée (mode vocal) — remplie par select_formula
@@ -182,6 +185,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [sessionState, setSessionState] = useState<SessionState>(DEV_MODE ? "completed" : "idle");
   const [profile, setProfile] = useState<Record<string, string>>({});
   const [missingFields, setMissingFields] = useState<string[]>([]);
+  const [freeNotes, setFreeNotes] = useState<string[]>([]);
+  const [freeProgress, setFreeProgress] = useState(0);
   const [answers, setAnswers] = useState<AnswerSaved[]>([]);
   const [formulas, setFormulas] = useState<Formula[]>(DEV_MODE ? MOCK_FORMULAS : []);
   const [formulaReference, setFormulaReference] = useState<string | null>(null);
@@ -271,6 +276,26 @@ export function SessionProvider({ children }: { children: ReactNode }) {
             [event.field]: event.value,
           }));
           setMissingFields(event.missing_fields || []);
+          if (typeof event.progress === "number") setFreeProgress(event.progress);
+          break;
+
+        case "free_chat_note":
+          setFreeNotes((prev) => [...prev, event.text]);
+          if (typeof event.progress === "number") setFreeProgress(event.progress);
+          break;
+
+        case "free_chat_note_update":
+          // L'utilisateur a corrigé une info : la note est remplacée (rejoue l'animation d'écriture)
+          setFreeNotes((prev) => prev.map((n, i) => (i === event.index ? event.text : n)));
+          break;
+
+        case "free_chat_note_delete":
+          // Info démentie par l'utilisateur, sans remplacement : la ligne disparaît
+          setFreeNotes((prev) => prev.filter((_, i) => i !== event.index));
+          break;
+
+        case "free_chat_progress":
+          setFreeProgress(event.progress);
           break;
 
         case "state_change":
@@ -435,6 +460,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setSessionState("idle");
     setProfile({});
     setMissingFields([]);
+    setFreeNotes([]);
+    setFreeProgress(0);
     setAnswers([]);
     setFormulas([]);
     setFormulaReference(null);
@@ -489,6 +516,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         agentState,
         profile,
         missingFields,
+        freeNotes,
+        freeProgress,
         answers,
         formulas,
         formulaReference,

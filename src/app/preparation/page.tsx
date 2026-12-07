@@ -29,7 +29,10 @@ export default function PreparationPage() {
   // Navigate when state changes
   useEffect(() => {
     if (DEV_MODE) return;
-    if (sessionState === "questionnaire") {
+    // Mode Libre : toute la discussion (profil compris) se fait sur l'écran d'interaction,
+    // qui affiche les cartes ; l'état « questionnaire » n'arrive qu'à la fin de la discussion.
+    const isFreeMode = localStorage.getItem("mode") === "free";
+    if (sessionState === "questionnaire" || (isFreeMode && sessionState === "collecting_profile")) {
       router.push("/interaction");
     } else if (sessionState === "completed") {
       router.push("/recommendations");

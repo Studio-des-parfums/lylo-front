@@ -52,6 +52,8 @@
     "modeGuidedDesc": "De AI richt zich op belangrijke vragen om uw olfactorische formules snel en efficiënt te genereren.",
     "modeDiscovery": "Ontdekking",
     "modeDiscoveryDesc": "De AI probeert meer over u te weten te komen — uw smaak, persoonlijkheid en herinneringen — om een geur te creëren die echt weergeeft wie u bent.",
+    "modeFree": "Vrij",
+    "modeFreeDesc": "Geen vragenlijst: een vrij gesprek met de AI, zoals bij een eerste ontmoeting, zodat hij u leert kennen en uw formules maakt.",
     "inputModeTitle": "Antwoordmodus",
     "inputModeVoice": "Stem",
     "inputModeVoiceDesc": "Antwoord hardop",
@@ -94,6 +96,7 @@
     "fragranceCurator": "Geurcurator",
     "step": "Stap",
     "waiting": "Ik wacht op uw antwoord...",
+    "freeChatTitle": "Laten we kennismaken",
     "agentSpeaking": "{name} spreekt...",
     "agentThinking": "Denkt na...",
     "agentListening": "Aan u om te spreken",
@@ -363,5 +366,23 @@
     "pageOf": "Pagina {page} / {totalPages}",
     "close": "Sluiten",
     "refresh": "Vernieuwen"
+  },
+  "freeChat": {
+    "profileTitle": "Uw profiel",
+    "notesTitle": "Wat ik noteer voor uw parfum",
+    "progressLabel": "Profiel voltooid",
+    "notesEmpty": "Ik luister…",
+    "firstName": "Voornaam",
+    "gender": "Geslacht",
+    "age": "Leeftijd",
+    "pregnant": "Zwanger / borstvoeding",
+    "dislikes": "Te vermijden geuren",
+    "allergies": "Allergieën",
+    "none": "Geen",
+    "yes": "Ja",
+    "no": "Nee",
+    "feminine": "Vrouw",
+    "masculine": "Man",
+    "years": "{age} jaar"
   }
 }

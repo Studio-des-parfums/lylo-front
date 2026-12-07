@@ -52,6 +52,8 @@
     "modeGuidedDesc": "L'IA se concentre sur les questions essentielles pour générer vos formules olfactives rapidement et efficacement.",
     "modeDiscovery": "Découverte",
     "modeDiscoveryDesc": "L'IA cherche à mieux vous connaître : vos goûts, votre personnalité et vos souvenirs pour créer un parfum qui vous ressemble vraiment.",
+    "modeFree": "Libre",
+    "modeFreeDesc": "Pas de questionnaire : une discussion libre avec l'IA, comme une première rencontre, pour faire connaissance et créer vos formules.",
     "inputModeTitle": "Mode de réponse",
     "inputModeVoice": "Voix",
     "inputModeVoiceDesc": "Répondez à l'oral",
@@ -93,6 +95,7 @@
     "fragranceCurator": "Curatrice de Parfums",
     "step": "Étape",
     "waiting": "J'attends votre réponse...",
+    "freeChatTitle": "Faisons connaissance",
     "agentSpeaking": "{name} est en train de parler...",
     "agentThinking": "Réflexion en cours...",
     "agentListening": "À vous de parler",
@@ -409,5 +412,23 @@
     "heart": "Cœur",
     "base": "Fond",
     "hint": "Touchez une note pour la remplacer"
+  },
+  "freeChat": {
+    "profileTitle": "Votre profil",
+    "notesTitle": "Ce que je retiens pour votre parfum",
+    "progressLabel": "Profil complété",
+    "notesEmpty": "Je vous écoute…",
+    "firstName": "Prénom",
+    "gender": "Genre",
+    "age": "Âge",
+    "pregnant": "Enceinte / allaitement",
+    "dislikes": "Odeurs à éviter",
+    "allergies": "Allergies",
+    "none": "Aucune",
+    "yes": "Oui",
+    "no": "Non",
+    "feminine": "Femme",
+    "masculine": "Homme",
+    "years": "{age} ans"
   }
 }
